@@ -3,16 +3,16 @@ gsd_state_version: 1.0
 current_phase: 1
 current_phase_name: Mount + Module Enablement
 status: executing
-stopped_at: Phase 1 context gathered
-last_updated: "2026-09-18T11:43:37.912Z"
-last_activity: 2026-09-18
-last_activity_desc: Roadmap created (4 phases, 17/17 requirements mapped)
-state_head: 1a9ef82aa3d6563c3e0adcd53ade1a99273fcea4
+stopped_at: Completed 01-01 (boot+mount-proof); container lampac up on 1.55.5
+last_updated: "2026-09-18T21:29:48.879Z"
+last_activity: 2026-09-19
+last_activity_desc: Phase 1 execution started
+state_head: 2e53ae337ae5f366d11ac26e7d8a33effcc36cbb
 progress:
   total_phases: 4
   completed_phases: 0
   total_plans: 3
-  completed_plans: 0
+  completed_plans: 1
   percent: 0
 ---
 
@@ -23,14 +23,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-09-18)
 
 **Core value:** Сервер поднимается по `docker compose up` с нужными модулями, оба способа входа работают, подписки Tg-notify присылают уведомления — без ручной доводки конфига напильником.
-**Current focus:** Phase 1 — Mount + Module Enablement (ready to plan)
+**Current focus:** Phase 1 — Mount + Module Enablement
 
 ## Current Position
 
-Phase: 1 (Mount + Module Enablement) — READY TO EXECUTE
-Plan: 0 of 0 in current phase
+Phase: 1 (Mount + Module Enablement) — EXECUTING
+Plan: 2 of 3
 Status: Ready to execute
-Last activity: 2026-09-18 — Roadmap created (4 phases, 17/17 requirements mapped)
+Last activity: 2026-09-19 — Phase 1 execution started
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -54,6 +54,11 @@ Progress: [░░░░░░░░░░] 0%
 - Trend: -
 
 *Updated after each plan completion*
+**Per-Plan Metrics:**
+
+| Plan | Duration | Tasks | Files |
+|------|----------|-------|-------|
+| Phase 01-mount-module-enablement P01 | 35min | 3 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -65,6 +70,9 @@ Recent decisions affecting current work:
 - [Roadmap]: Dual-auth (accsdb + Telegram) доставляется атомарно в Phase 2 — TelegramAuth force-enables accsdb в коде
 - [Roadmap]: v1 — один бот kino3set_bot на обе роли (Auth + notify); второй бот — v2 (OPS-03)
 - [Roadmap]: Hardening последним (Phase 4) — нужен полный route map всех фаз
+- [Phase 1]: Image tag pinned to 1.55.5 (re-resolved 2026-09-19; supersedes research 1.48.1)
+- [Phase 1]: Container recreate (down/up) required after init.conf edits — restart serves stale /lampac/cache responses
+- [Phase 1]: Docker on this machine: xbin on PATH + orbctl start; compose via standalone docker-compose binary (shim lacks compose plugin)
 
 ### Pending Todos
 
@@ -87,6 +95,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-09-18T11:22:56.230Z
-Stopped at: Phase 1 context gathered
-Resume file: .planning/phases/01-mount-module-enablement/01-CONTEXT.md
+Last session: 2026-09-18T21:29:48.871Z
+Stopped at: Completed 01-01 (boot+mount-proof); container lampac up on 1.55.5
+Resume file: .planning/phases/01-mount-module-enablement/01-02-PLAN.md
