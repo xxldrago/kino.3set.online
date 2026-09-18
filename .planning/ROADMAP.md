@@ -13,7 +13,7 @@
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Mount + Module Enablement** - Docker-монт доказан, все 14 модулей грузятся
+- [x] **Phase 1: Mount + Module Enablement** - Docker-монт доказан, все 14 модулей грузятся (completed 2026-09-19)
 - [ ] **Phase 2: Dual Auth (accsdb + Telegram)** - Оба способа входа работают атомарно
 - [ ] **Phase 3: Tg-notify Subscriptions** - Подписки присылают уведомления в Telegram
 - [ ] **Phase 4: Hardening + Secrets Guide** - Публичный VPS защищён, секреты — плейсхолдеры + гайд
@@ -107,7 +107,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Mount + Module Enablement | 3/3 | In Progress|  |
+| 1. Mount + Module Enablement | 3/3 | Complete    | 2026-09-19 |
 | 2. Dual Auth (accsdb + Telegram) | 0/TBD | Not started | - |
 | 3. Tg-notify Subscriptions | 0/TBD | Not started | - |
 | 4. Hardening + Secrets Guide | 0/TBD | Not started | - |
