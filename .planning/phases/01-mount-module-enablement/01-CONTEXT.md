@@ -11,7 +11,7 @@ Phase 1 delivers a booting Docker Lampac (pinned image, port 9118) where the hos
 
 ### Config file shape
 - **D-01:** `init.conf` is full-explicit (not minimal overlay) — every effective value visible in one file
-- **D-02:** File lives at `lampac-docker/config/init.conf` (compose-default relative path, zero yaml edits for the path)
+- **D-02 [informational]:** File lives at `lampac-docker/config/init.conf` (compose-default relative path) — superseded by 01-RESEARCH.md: `lampac-docker/` is gitignored, so the versioned source lives at tracked `config/phase1.init.conf` + sync step to the runtime path; plans implement this evolved form, the literal D-02 path is not a tracked artifact
 - **D-03:** Built from a copy of `config/example.init.conf`, then edited (SkipModules, module sections) — stays close to upstream
 - **D-04:** JSON only (`init.conf`); no `init.yaml` duplicate — single source of truth
 - **D-05:** Side sections (`chromium`, `openstat`, `sisi`) stay as-is from the example — fewer edits, safer boot
