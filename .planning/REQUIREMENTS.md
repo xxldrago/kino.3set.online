@@ -7,10 +7,10 @@
 
 ### Modules
 
-- [ ] **MOD-01**: Пользователь получает `init.conf` с включёнными Online, LampaWeb, LampacApk (проверка: `loaded module` в логе старта)
-- [ ] **MOD-02**: Пользователь получает Sync, Storage, TimeCode, SyncEvents вне `SkipModules` (проверка: закладки и позиция синхронизируются между устройствами)
+- [x] **MOD-01**: Пользователь получает `init.conf` с включёнными Online, LampaWeb, LampacApk (проверка: `loaded module` в логе старта)
+- [x] **MOD-02**: Пользователь получает Sync, Storage, TimeCode, SyncEvents вне `SkipModules` (проверка: закладки и позиция синхронизируются между устройствами)
 - [ ] **MOD-03**: Пользователь получает TmdbProxy, CubProxy, CorsMedia, ProxyLimiter включёнными (проверка: `/tmdb/*`, `/cub/*`, `/media` отвечают)
-- [ ] **MOD-04**: Пользователь получает копии Music, AdminPanel, DatabaseEditor в `mods/` с `"enable": true` (проверка: модули в логе старта, встроенные копии не тронуты)
+- [x] **MOD-04**: Пользователь получает копии Music, AdminPanel, DatabaseEditor в `mods/` с `"enable": true` (проверка: модули в логе старта, встроенные копии не тронуты)
 - [x] **MOD-05**: Пользователь стартует сервер через Docker Compose на порту 9118 с примонтированным `init.conf` (проверка: mount-proof — правка конфига видна в контейнере)
 
 ### Auth
@@ -62,10 +62,10 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| MOD-01 | Phase 1 | Pending |
-| MOD-02 | Phase 1 | Pending |
+| MOD-01 | Phase 1 | Complete |
+| MOD-02 | Phase 1 | Complete |
 | MOD-03 | Phase 1 | Pending |
-| MOD-04 | Phase 1 | Pending |
+| MOD-04 | Phase 1 | Complete |
 | MOD-05 | Phase 1 | Complete |
 | AUTH-01 | Phase 2 | Pending |
 | AUTH-02 | Phase 2 | Pending |

@@ -34,7 +34,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. Эндпоинты `/tmdb/*`, `/cub/*`, `/media` отвечают (прокси-модули живы)
   5. Копии Music/AdminPanel/DatabaseEditor лежат в `mods/` с `"enable": true`, встроенные копии в образе не тронуты
 
-**Plans**: 1/3 plans executed
+**Plans**: 2/3 plans executed
 
 Plans:
 **Wave 1**
@@ -43,7 +43,7 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 01-02-PLAN.md — Module enablement (mods/ overlays, 14-module log gate, built-ins untouched)
+- [x] 01-02-PLAN.md — Module enablement (mods/ overlays, 14-module log gate, built-ins untouched)
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
@@ -107,7 +107,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Mount + Module Enablement | 1/3 | In Progress|  |
+| 1. Mount + Module Enablement | 2/3 | In Progress|  |
 | 2. Dual Auth (accsdb + Telegram) | 0/TBD | Not started | - |
 | 3. Tg-notify Subscriptions | 0/TBD | Not started | - |
 | 4. Hardening + Secrets Guide | 0/TBD | Not started | - |

@@ -3,16 +3,16 @@ gsd_state_version: 1.0
 current_phase: 1
 current_phase_name: Mount + Module Enablement
 status: executing
-stopped_at: Completed 01-01 (boot+mount-proof); container lampac up on 1.55.5
-last_updated: "2026-09-18T21:29:48.879Z"
+stopped_at: Completed 01-02 (mods overlays + 14-module gate); container lampac up on 1.55.5
+last_updated: "2026-09-18T21:42:05.189Z"
 last_activity: 2026-09-19
 last_activity_desc: Phase 1 execution started
-state_head: 2e53ae337ae5f366d11ac26e7d8a33effcc36cbb
+state_head: fc2a559a4a59cbc984efc3babaa6411236f9a2bc
 progress:
   total_phases: 4
   completed_phases: 0
   total_plans: 3
-  completed_plans: 1
+  completed_plans: 2
   percent: 0
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-09-18)
 ## Current Position
 
 Phase: 1 (Mount + Module Enablement) — EXECUTING
-Plan: 2 of 3
+Plan: 3 of 3
 Status: Ready to execute
 Last activity: 2026-09-19 — Phase 1 execution started
 
@@ -59,6 +59,7 @@ Progress: [░░░░░░░░░░] 0%
 | Plan | Duration | Tasks | Files |
 |------|----------|-------|-------|
 | Phase 01-mount-module-enablement P01 | 35min | 3 tasks | 2 files |
+| Phase 01-mount-module-enablement P02 | 20min | 3 tasks | 86 files |
 
 ## Accumulated Context
 
@@ -73,6 +74,8 @@ Recent decisions affecting current work:
 - [Phase 1]: Image tag pinned to 1.55.5 (re-resolved 2026-09-19; supersedes research 1.48.1)
 - [Phase 1]: Container recreate (down/up) required after init.conf edits — restart serves stale /lampac/cache responses
 - [Phase 1]: Docker on this machine: xbin on PATH + orbctl start; compose via standalone docker-compose binary (shim lacks compose plugin)
+- [Phase 1]: [Phase 1-01-02]: mods/ bin/obj left in place (verbatim copy); gitignored and compile-excluded
+- [Phase 1]: [Phase 1-01-02]: stale-copy default adopted — re-copy and diff mods/ on every image bump
 
 ### Pending Todos
 
@@ -95,6 +98,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-09-18T21:29:48.871Z
-Stopped at: Completed 01-01 (boot+mount-proof); container lampac up on 1.55.5
-Resume file: .planning/phases/01-mount-module-enablement/01-02-PLAN.md
+Last session: 2026-09-18T21:42:05.181Z
+Stopped at: Completed 01-02 (mods overlays + 14-module gate); container lampac up on 1.55.5
+Resume file: .planning/phases/01-mount-module-enablement/01-03-PLAN.md
