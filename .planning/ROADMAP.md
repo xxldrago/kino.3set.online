@@ -62,7 +62,17 @@ Plans:
   3. Неавторизованный пользователь видит Telegram Auth Gate с QR/кнопкой на kino3set_bot вместо `deny.js`
   4. Админский round-trip `/tg/auth/admin/users` проходит с одним и тем же непустым `mutations_api_secret` в TelegramAuth и TelegramAuthBot
 
-**Plans**: TBD
+**Plans**: 3 plans
+
+Plans:
+**Wave 1**
+
+- [ ] 02-01-PLAN.md — Atomic auth unit: config extension + mods/ pair + accsdb allow/block + hygiene
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
+- [ ] 02-02-PLAN.md — Gate overlay + binding round-trip (AUTH-02, AUTH-03)
+- [ ] 02-03-PLAN.md — Admin secret round-trip + phase exit gate (AUTH-04)
 **UI hint**: yes
 
 ### Phase 3: Tg-notify Subscriptions
