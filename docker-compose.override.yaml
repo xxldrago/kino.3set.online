@@ -1,0 +1,11 @@
+# Phase 1: pinned image + host-owned mounts. Auto-merged with docker-compose.yaml
+# by Compose v2 on `docker compose up -d`. Never edit docker-compose.yaml (D-12).
+# Mounts (D-13): init.conf + passwd + whole ./mods dir (D-10). No cache/database
+# persistence yet. Local-first verification only — do NOT publish port 9118 (T-1-01).
+services:
+  lampac:
+    image: ghcr.io/lampac-nextgen/lampac:1.55.5
+    volumes:
+      - ./lampac-docker/config/passwd:/lampac/passwd
+      - ./lampac-docker/config/init.conf:/lampac/init.conf
+      - ./mods:/lampac/mods
