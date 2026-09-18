@@ -2,17 +2,17 @@
 gsd_state_version: 1.0
 current_phase: 1
 current_phase_name: Mount + Module Enablement
-status: executing
-stopped_at: Completed 01-02 (mods overlays + 14-module gate); container lampac up on 1.55.5
-last_updated: "2026-09-18T21:42:05.189Z"
+status: verifying
+stopped_at: Completed 01-03 (live probes + sync round-trip + exit gate green)
+last_updated: "2026-09-18T21:49:10.665Z"
 last_activity: 2026-09-19
 last_activity_desc: Phase 1 execution started
-state_head: fc2a559a4a59cbc984efc3babaa6411236f9a2bc
+state_head: 2b307052e2eb0e49405131b63f457421324b34b9
 progress:
   total_phases: 4
   completed_phases: 0
   total_plans: 3
-  completed_plans: 2
+  completed_plans: 3
   percent: 0
 ---
 
@@ -29,7 +29,7 @@ See: .planning/PROJECT.md (updated 2026-09-18)
 
 Phase: 1 (Mount + Module Enablement) — EXECUTING
 Plan: 3 of 3
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-09-19 — Phase 1 execution started
 
 Progress: [░░░░░░░░░░] 0%
@@ -60,6 +60,7 @@ Progress: [░░░░░░░░░░] 0%
 |------|----------|-------|-------|
 | Phase 01-mount-module-enablement P01 | 35min | 3 tasks | 2 files |
 | Phase 01-mount-module-enablement P02 | 20min | 3 tasks | 86 files |
+| Phase 01-mount-module-enablement P03 | 25min | 3 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -76,6 +77,9 @@ Recent decisions affecting current work:
 - [Phase 1]: Docker on this machine: xbin on PATH + orbctl start; compose via standalone docker-compose binary (shim lacks compose plugin)
 - [Phase 1]: [Phase 1-01-02]: mods/ bin/obj left in place (verbatim copy); gitignored and compile-excluded
 - [Phase 1]: [Phase 1-01-02]: stale-copy default adopted — re-copy and diff mods/ on every image bump
+- [Phase 1]: [Phase 1-01-03]: upstream-relayed 404 (/tmdb/api) and module-owned 400 (bare /media) count as SERVING under reachability contract
+- [Phase 1]: [Phase 1-01-03]: sync stores key strictly per-uid (isolation by design); two-identity proof = persistence-per-identity + distinctness, not cross-uid reads
+- [Phase 1]: [Phase 1-01-03]: /storage/set probes must send non-form content-type (octet-stream verified); form-urlencoded bodies arrive empty
 
 ### Pending Todos
 
@@ -98,6 +102,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-09-18T21:42:05.181Z
-Stopped at: Completed 01-02 (mods overlays + 14-module gate); container lampac up on 1.55.5
-Resume file: .planning/phases/01-mount-module-enablement/01-03-PLAN.md
+Last session: 2026-09-18T21:49:10.657Z
+Stopped at: Completed 01-03 (live probes + sync round-trip + exit gate green)
+Resume file: None
