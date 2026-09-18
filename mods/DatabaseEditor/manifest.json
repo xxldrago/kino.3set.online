@@ -1,0 +1,6 @@
+{
+  "enable": true,
+  "references": [
+    "Microsoft.Data.Sqlite"
+  ]
+}
