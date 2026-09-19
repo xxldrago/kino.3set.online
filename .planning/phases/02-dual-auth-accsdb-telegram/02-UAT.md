@@ -28,3 +28,8 @@ skipped: 0
 blocked: 1
 
 ## Gaps
+
+## Deferred Follow-Ups
+- test: 1
+  idea: "Over-long @username overlay check moves to Phase 4 real-token verification (needs BotFather token + manual bind); resolves this blocked item then."
+  deferred_at: 2026-09-19
