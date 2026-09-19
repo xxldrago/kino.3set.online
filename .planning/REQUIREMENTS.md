@@ -29,8 +29,8 @@
 
 ### Security
 
-- [ ] **SEC-01**: Оператор включает WAF для публичного VPS (проверка: hostile-request smoke: чужой IP, `/proxy*`, поддельный XFF отбиваются)
-- [ ] **SEC-02**: Оператор защищает AdminPanel и DatabaseEditor аутентификацией и не светит их анонимно (проверка: анонимный `/admin*` закрыт)
+- [x] **SEC-01**: Оператор включает WAF для публичного VPS (проверка: hostile-request smoke: чужой IP, `/proxy*`, поддельный XFF отбиваются)
+- [x] **SEC-02**: Оператор защищает AdminPanel и DatabaseEditor аутентификацией и не светит их анонимно (проверка: анонимный `/admin*` закрыт)
 
 ### Operations
 
@@ -75,8 +75,8 @@
 | NOTF-02 | Phase 3 | Pending |
 | NOTF-03 | Phase 3 | Pending |
 | NOTF-04 | Phase 3 | Complete |
-| SEC-01 | Phase 4 | Pending |
-| SEC-02 | Phase 4 | Pending |
+| SEC-01 | Phase 4 | Complete |
+| SEC-02 | Phase 4 | Complete |
 | OPS-01 | Phase 4 | Pending |
 | OPS-02 | Phase 4 | Pending |
 

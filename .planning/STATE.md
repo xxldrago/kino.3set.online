@@ -3,16 +3,16 @@ gsd_state_version: 1.0
 current_phase: 4
 current_phase_name: Hardening + Secrets Guide
 status: executing
-stopped_at: Phase 4 context gathered
-last_updated: "2026-09-19T21:41:36.101Z"
-last_activity: 2026-09-19
-last_activity_desc: Phase 3 execution resumed (wave continue)
-state_head: f620df8e18a25e28b8bf1964a20997fd085aa714
+stopped_at: Completed 04-hardening-secrets-guide-01-PLAN.md
+last_updated: "2026-09-19T21:48:14.591Z"
+last_activity: 2026-09-20
+last_activity_desc: Phase 4 execution started
+state_head: 3873c243e0937d08a6cc62c514c2f911ef7192a2
 progress:
   total_phases: 4
   completed_phases: 1
   total_plans: 12
-  completed_plans: 9
+  completed_plans: 10
   percent: 25
 ---
 
@@ -23,14 +23,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-09-18)
 
 **Core value:** Сервер поднимается по `docker compose up` с нужными модулями, оба способа входа работают, подписки Tg-notify присылают уведомления — без ручной доводки конфига напильником.
-**Current focus:** Phase 3 — Tg-notify Subscriptions
+**Current focus:** Phase 4 — Hardening + Secrets Guide
 
 ## Current Position
 
-Phase: 4 (Hardening + Secrets Guide) — READY TO EXECUTE
-Plan: 3 of 3
+Phase: 4 (Hardening + Secrets Guide) — EXECUTING
+Plan: 2 of 3
 Status: Ready to execute
-Last activity: 2026-09-19 — Phase 3 execution resumed (wave continue)
+Last activity: 2026-09-20 — Phase 4 execution started
 
 Progress: [███░░░░░░░] 25%
 
@@ -67,6 +67,7 @@ Progress: [███░░░░░░░] 25%
 | Phase 03-tg-notify-subscriptions P01 | 10min | 3 tasks | 11 files |
 | Phase 03-tg-notify-subscriptions P02 | 17min | 2 tasks | 0 files |
 | Phase 03-tg-notify-subscriptions P03 | 20min | 2 tasks | 0 files |
+| Phase 04-hardening-secrets-guide P01 | 25min | 3 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -100,6 +101,8 @@ Recent decisions affecting current work:
 - [Phase 3]: [Phase 3-03]: CheckAll timer arms only after live GetMe handshake — placeholder degraded proof is startup-attempt + 401-fail-closed, never a CheckAll cycle
 - [Phase 3]: [Phase 3-03]: Bare-literal overlay hits are upstream docs + functional guard literals (verbatim-copy rule); live config clean, no fix-forward
 - [Phase 3]: [Phase 3-03]: Exit gate closes on no-regression (5 green + link 500 red-as-documented, zero drift); NOTF-01/02/03 stay Pending for Phase 4 real token
+- [Phase 4]: [Phase 4-01]: whiteIps workaround with ZERO Core/ code change (Core/ untracked, no test runner, no CIDR requirement)
+- [Phase 4]: [Phase 4-01]: localhost admin probes 302-to-login-gate recorded as honest negative control; API sub-route 404 masking confirmed; external-IP proof deferred to 04-03
 
 ### Pending Todos
 
@@ -123,6 +126,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-09-19T21:31:05.896Z
-Stopped at: Phase 4 context gathered
-Resume file: .planning/phases/04-hardening-secrets-guide/04-CONTEXT.md
+Last session: 2026-09-19T21:48:14.532Z
+Stopped at: Completed 04-hardening-secrets-guide-01-PLAN.md
+Resume file: None
