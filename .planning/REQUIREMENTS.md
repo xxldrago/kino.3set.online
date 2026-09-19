@@ -25,7 +25,7 @@
 - [ ] **NOTF-01**: Пользователь привязывает Telegram к Lampac UID из вкладки «TG Подписки» (проверка: deep-link `/start link_{uid}` связывает chat_id)
 - [ ] **NOTF-02**: Пользователь подписывается на сериал с выбором озвучки из карточки (проверка: `POST /api/tg/subscribe` сохраняет подписку)
 - [ ] **NOTF-03**: Пользователь получает уведомление о новой серии/озвучке в Telegram (проверка: `/check` → сообщение с постером TMDB)
-- [ ] **NOTF-04**: Оператор задаёт `TelegramBot` секцию и плагин `{localhost}/tg-notify.js` в `LampaWeb.customPlugins` (проверка: вкладка «TG Подписки» видна в Lampa)
+- [x] **NOTF-04**: Оператор задаёт `TelegramBot` секцию и плагин `{localhost}/tg-notify.js` в `LampaWeb.customPlugins` (проверка: вкладка «TG Подписки» видна в Lampa)
 
 ### Security
 
@@ -74,7 +74,7 @@
 | NOTF-01 | Phase 3 | Pending |
 | NOTF-02 | Phase 3 | Pending |
 | NOTF-03 | Phase 3 | Pending |
-| NOTF-04 | Phase 3 | Pending |
+| NOTF-04 | Phase 3 | Complete |
 | SEC-01 | Phase 4 | Pending |
 | SEC-02 | Phase 4 | Pending |
 | OPS-01 | Phase 4 | Pending |

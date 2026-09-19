@@ -3,16 +3,16 @@ gsd_state_version: 1.0
 current_phase: 3
 current_phase_name: Tg-notify Subscriptions
 status: executing
-stopped_at: Phase 3 context gathered
-last_updated: "2026-09-19T10:50:15.500Z"
+stopped_at: Completed 03-01-PLAN.md
+last_updated: "2026-09-19T11:06:51.627Z"
 last_activity: 2026-09-19
-last_activity_desc: Phase 2 execution started
-state_head: b1b50b0a9873a6b90d22b46e7348809c3c9bbec6
+last_activity_desc: Phase 3 execution resumed (wave continue)
+state_head: 25e5dbe6b129281dc165132151382bb3a004d172
 progress:
   total_phases: 4
   completed_phases: 1
   total_plans: 9
-  completed_plans: 6
+  completed_plans: 7
   percent: 25
 ---
 
@@ -23,14 +23,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-09-18)
 
 **Core value:** Сервер поднимается по `docker compose up` с нужными модулями, оба способа входа работают, подписки Tg-notify присылают уведомления — без ручной доводки конфига напильником.
-**Current focus:** Phase 2 — Dual Auth (accsdb + Telegram)
+**Current focus:** Phase 3 — Tg-notify Subscriptions
 
 ## Current Position
 
-Phase: 3 (Tg-notify Subscriptions) — READY TO EXECUTE
-Plan: 3 of 3
+Phase: 3 (Tg-notify Subscriptions) — EXECUTING
+Plan: 2 of 3
 Status: Ready to execute
-Last activity: 2026-09-19 — Phase 2 execution started
+Last activity: 2026-09-19 — Phase 3 execution resumed (wave continue)
 
 Progress: [███░░░░░░░] 25%
 
@@ -64,6 +64,7 @@ Progress: [███░░░░░░░] 25%
 | Phase 02-dual-auth-accsdb-telegram P01 | 150min | 3 tasks | 30 files |
 | Phase 02-dual-auth-accsdb-telegram P02 | 25min | 2 tasks | 0 files |
 | Phase 02-dual-auth-accsdb-telegram P03 | 12min | 2 tasks | 0 files |
+| Phase 03-tg-notify-subscriptions P01 | 10min | 3 tasks | 11 files |
 
 ## Accumulated Context
 
@@ -88,6 +89,8 @@ Recent decisions affecting current work:
 - [Phase 2]: [Phase 2-02]: owner id 123456789 binds 200/role admin by design; closed-admission 404 must be tested with a truly-unknown telegramId
 - [Phase 2]: [Phase 2-03]: Secret parity proven by extraction + behavior; six-probe exit gate green (PHASE-GATE-GREEN); Phase 2 ready for verify-work
 - [Phase 2]: [Phase 2-03]: Shape-valid bot_token marker convention preserved; admin routes stay localhost-only until Phase 4 WAF
+- [Phase 3]: [Phase 3-01]: voices probe must carry owner-placeholder uid under accsdb ON (Accsdb middleware gates non-AllowAnonymous routes)
+- [Phase 3]: [Phase 3-01]: placeholder-token log signature (Telegram 401 + TMDB 401) is expected degraded-mode proof, not failure
 
 ### Pending Todos
 
@@ -110,6 +113,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-09-19T10:23:58.166Z
-Stopped at: Phase 3 context gathered
-Resume file: .planning/phases/03-tg-notify-subscriptions/03-CONTEXT.md
+Last session: 2026-09-19T11:06:51.565Z
+Stopped at: Completed 03-01-PLAN.md
+Resume file: None
