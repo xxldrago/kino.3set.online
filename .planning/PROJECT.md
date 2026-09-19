@@ -25,16 +25,18 @@
 - ✓ Копии Music/AdminPanel/DatabaseEditor в `mods/` с `"enable": true` — Phase 1
 - ✓ Sync и TimeCode убраны из `BaseModule.SkipModules` — Phase 1
 - ✓ Сервер стартует в Docker, в логе `loaded module` для всех 14+3 модулей — Phase 1
+- ✓ accsdb вход по логину/паролю включён (плейсхолдеры пользователей) — Phase 2
+- ✓ TelegramAuth + TelegramAuthBot включены, `mutations_api_secret` одинаковый, оба убраны из SkipModules — Phase 2
+- ✓ Telegram Auth Gate в `LampaWeb.telegramAuthGate` на боте `kino3set_bot` — Phase 2
+- ✓ Tg-notify.bot включён: секция `TelegramBot`, плагин `{localhost}/tg-notify.js` в `LampaWeb.customPlugins` — Phase 3 (scaffold live; link PASS с живым токеном — Phase 4)
+- ✓ WAF включён для публичного VPS, админки защищены — Phase 4
+- ✓ Гайд по секретам SECRETS-GUIDE.md: `bot_token`, `tmdb_api_key`, Trakt/KP ключи, `mutations_api_secret` — Phase 4
 
 ### Active
 
-- [ ] accsdb вход по логину/паролю включён (плейсхолдеры пользователей)
-- [ ] TelegramAuth + TelegramAuthBot включены, `mutations_api_secret` одинаковый, оба убраны из SkipModules
-- [ ] Telegram Auth Gate в `LampaWeb.telegramAuthGate` на боте `kino3set_bot`
-- [ ] Tg-notify.bot включён: секция `TelegramBot`, плагин `{localhost}/tg-notify.js` в `LampaWeb.customPlugins`
-- [ ] WAF включён для публичного VPS, админки защищены
-- [ ] Гайд по секретам: где взять `bot_token`, `tmdb_api_key`, Trakt/KP ключи, как сгенерировать `mutations_api_secret`
-- [ ] Проверка: сервер стартует в Docker, в логе `loaded module` для всех 14+3 модулей
+- [ ] Subscribe persistence + delivery (NOTF-02/03): нужен real `/start`-тап и `tmdb_api_key` — deferred human legs
+- [ ] VPS external-IP hostile smoke: нужен VPS в контуре — deferred
+- [ ] BotFather `/revoke` вставленного 04-03 токена — deferred, токен валиден пока не отозван
 
 ### Out of Scope
 
@@ -63,11 +65,13 @@
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Docker Compose как форма поставки | Пользователь выбрал Docker | — Pending |
-| Оба входа (accsdb + Telegram) | Пользователь хочет и пароль, и Telegram | — Pending |
-| Секреты — плейсхолдеры + гайд | Пользователь попросил гайд, токены даст позже | — Pending |
-| WAF включён | Публичный VPS, требование безопасности docs | — Pending |
-| Music/AdminPanel/DatabaseEditor через `mods/` | В репозитории `enable: false`, править встроенные копии нельзя | — Pending |
+| Docker Compose как форма поставки | Пользователь выбрал Docker | ✓ Good |
+| Оба входа (accsdb + Telegram) | Пользователь хочет и пароль, и Telegram | ✓ Good |
+| Секреты — плейсхолдеры + гайд | Пользователь попросил гайд, токены даст позже | ✓ Good |
+| WAF включён | Публичный VPS, требование безопасности docs | ✓ Good |
+| Music/AdminPanel/DatabaseEditor через `mods/` | В репозитории `enable: false`, править встроенные копии нельзя | ✓ Good |
+| Один бот kino3set_bot на обе роли (v1) | Roadmap OPS-03, второй бот — v2 | ✓ Good |
+| whiteIps-workaround вместо правки WAF.cs | Core/ не в git, нет тест-раннера, CIDR не требуется | ✓ Good |
 
 ## Evolution
 
@@ -91,4 +95,4 @@ This document evolves at phase transitions and milestone boundaries.
 | Reload только down+up | bare restart отдаёт stale cache | ✓ Good |
 
 ---
-*Last updated: 2026-09-19 after Phase 1*
+*Last updated: 2026-09-19 after Phase 4*
