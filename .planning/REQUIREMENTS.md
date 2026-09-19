@@ -18,7 +18,7 @@
 - [x] **AUTH-01**: Пользователь входит по логину/паролю через accsdb с плейсхолдерами пользователей (проверка: токен в URL плагина, истёкший доступ блокируется)
 - [x] **AUTH-02**: Пользователь привязывает устройство через Telegram-бота kino3set_bot (проверка: `GET /tg/auth/status?uid=` возвращает успех после `/start link_{uid}`)
 - [x] **AUTH-03**: Пользователь видит Telegram Auth Gate вместо `deny.js` при включённом accsdb (проверка: тройное условие выполнено, QR/кнопка ведут на kino3set_bot)
-- [ ] **AUTH-04**: Оператор хранит одинаковый непустой `mutations_api_secret` в TelegramAuth и TelegramAuthBot (проверка: админский `/tg/auth/admin/users` round-trip)
+- [x] **AUTH-04**: Оператор хранит одинаковый непустой `mutations_api_secret` в TelegramAuth и TelegramAuthBot (проверка: админский `/tg/auth/admin/users` round-trip)
 
 ### Notifications
 
@@ -70,7 +70,7 @@
 | AUTH-01 | Phase 2 | Complete |
 | AUTH-02 | Phase 2 | Complete |
 | AUTH-03 | Phase 2 | Complete |
-| AUTH-04 | Phase 2 | Pending |
+| AUTH-04 | Phase 2 | Complete |
 | NOTF-01 | Phase 3 | Pending |
 | NOTF-02 | Phase 3 | Pending |
 | NOTF-03 | Phase 3 | Pending |
