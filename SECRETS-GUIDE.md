@@ -282,7 +282,54 @@ curl -fsS "http://localhost:9118/lite/events?uid=no-such-user" | grep -o '"accsd
 
 ## Ротация плейсхолдеров Phase 2–3 (D-03)
 
-<!-- TASK2-ROTATION-APPENDED-BELOW -->
+Каждый литерал ниже живёт в версионированном `config/phase1.init.conf` (только как маркер —
+реальные значения вписываются в gitignored `lampac-docker/config/init.conf`). Таблица — точное
+соответствие «плейсхолдер → чем заменить → где»:
+
+| Плейсхолдер Phase 2–3 (дословно) | Поле в `config/phase1.init.conf` | Чем заменить (из разделов 1–6) | Куда вписать |
+|----------------------------------|----------------------------------|--------------------------------|--------------|
+| `owner-placeholder` | `accsdb.users[0].id` | Ваш uid владельца (раздел 6) | `lampac-docker/config/init.conf` → `accsdb.users[0].id` |
+| `expired-placeholder` | `accsdb.users[1].id` | uid для негативной пробы (раздел 6) | `lampac-docker/config/init.conf` → `accsdb.users[1].id` |
+| `123456:PASTE_YOUR_TELEGRAM_BOT_TOKEN_12345` | `TelegramAuthBot.bot_token` | Токен `kino3set_bot` от BotFather (раздел 1) | `lampac-docker/config/init.conf` → `TelegramAuthBot.bot_token` |
+| `123456:PASTE_YOUR_TGNOTIFY_BOT_TOKEN_12345` | `TelegramBot.bot_token` | Тот же токен (v1 — один бот, раздел 1) | `lampac-docker/config/init.conf` → `TelegramBot.bot_token` |
+| `PASTE_YOUR_TMDB_API_KEY` | `TelegramBot.tmdb_api_key` | Ключ TMDB v3 (раздел 2) | `lampac-docker/config/init.conf` → `TelegramBot.tmdb_api_key` |
+| `GENERATE_A_LONG_RANDOM_SECRET` (×2) | `TelegramAuth.mutations_api_secret`, `TelegramAuthBot.mutations_api_secret` | `openssl rand -hex 32`, идентично в обе секции (раздел 5) | `lampac-docker/config/init.conf` → обе секции |
+| `owner-placeholder` (повторно) | `TelegramBot.lampac_token` | Ваш uid владельца (раздел 6) | `lampac-docker/config/init.conf` → `TelegramBot.lampac_token` |
+
+> Справка про литералы из `init.merge.example.json`: `PASTE_YOUR_TELEGRAM_BOT_TOKEN_HERE`,
+> `SAME_AS_TelegramAuth.mutations_api_secret`, `ВАШ_ТОКЕН_ОТ_BOTFATHER`, `ВАШ_КЛЮЧ_TMDB` —
+> это маркеры файлов-примеров модулей, в трекаемом `config/phase1.init.conf` их нет
+> (конфиг использует shape-valid маркеры с инфиксом `PASTE_YOUR_`, см. решение Phase 2
+> о Telegram-shape-валидности — маркер без двоеточия роняет контейнер в crash-loop).
+> Пустые `trakt_client_id`/`lampac_token`-аналоги (`""`) — валидное «не настроено».
+
+Процедура ротации:
+
+```bash
+cp config/phase1.init.conf lampac-docker/config/init.conf
+# Вписать 7 замен из таблицы выше В RUNTIME-КОПИЮ (разделы 1–6),
+# сверка паритета — PARITY_OK из раздела 5.
+docker compose down && docker compose up -d
+```
+
+Проверка «плейсхолдеров не осталось» (ожидается: совпадения ТОЛЬКО в документированных
+плейсхолдер-рядах `config/phase1.init.conf` и в собственных упоминаниях этого раздела гайда;
+ноль кириллических литералов в конфиге):
+
+```bash
+grep -rn "PASTE_YOUR\|GENERATE_A_LONG_RANDOM_SECRET\|owner-placeholder\|ВАШ_ТОКЕН\|ВАШ_КЛЮЧ" config/phase1.init.conf SECRETS-GUIDE.md
+```
+
+Репозиторный зонд реальных токенов (ожидается пусто — shape-valid маркеры исключены конструкцией
+`grep -v PASTE_YOUR`, hex с инфиксом `GENERATE_` исключён аналогично):
+
+```bash
+grep -rEn "[0-9]{6,12}:[A-Za-z0-9_-]{30,}" --include='*' . 2>/dev/null | grep -v "PASTE_YOUR" | grep -v "^./lampac-docker/" || echo CLEAN
+git status --short | grep -v "^??"; git diff --cached --stat
+```
+
+Индекс-гард: `lampac-docker/` не появляется в трекаемых путях (gitignored), staged-diff не содержит
+токенов. Если зонд нашёл Telegram-shape без `PASTE_YOUR_` — стоп, ротация токена, не коммитить.
 
 ---
 
