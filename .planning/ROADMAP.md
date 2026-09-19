@@ -89,8 +89,20 @@ Plans:
   3. Пользователь подписывается на сериал с выбором озвучки из карточки (`POST /api/tg/subscribe` сохраняет подписку)
   4. Пользователь получает сообщение о новой серии/озвучке с постером TMDB после `/check`
 
-**Plans**: TBD
-**UI hint**: yes
+**Plans**: 3 plans
+
+Plans:
+**Wave 1**
+
+- [ ] 03-01-PLAN.md — Tracer: TelegramBot config + mods overlay + container up + voices/plugin/log gates (NOTF-04)
+
+**Wave 2** *(blocked on 03-01)*
+
+- [ ] 03-02-PLAN.md — Link/status/subscribe round-trip + no_uid gating (NOTF-01, NOTF-02)
+
+**Wave 3** *(blocked on 03-02)*
+
+- [ ] 03-03-PLAN.md — Degraded forced-check proof + hygiene gates + exit gate (NOTF-03)
 
 ### Phase 4: Hardening + Secrets Guide
 
