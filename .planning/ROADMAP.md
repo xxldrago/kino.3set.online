@@ -117,7 +117,7 @@ Plans:
   3. Оператор по гайду SECRETS-GUIDE.md получает все значения: `bot_token`, `tmdb_api_key`, Trakt/KP ключи, `mutations_api_secret`
   4. Grep по токен-паттернам в репозитории пуст — только плейсхолдеры, реальные секреты не закоммичены
 
-**Plans**: 2/3 plans executed
+**Plans**: 3/3 plans executed
 
 Plans:
 **Wave 1**
@@ -130,7 +130,7 @@ Plans:
 
 **Wave 3** *(blocked on 04-02)*
 
-- [ ] 04-03-PLAN.md — Exit gate: blocking token handoff + runtime-only deferred re-probes + revoke (autonomous: false)
+- [x] 04-03-PLAN.md — Exit gate: blocking token handoff + runtime-only deferred re-probes + revoke (autonomous: false)
 
 ## Decisions to Record During Execution
 
@@ -146,4 +146,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Mount + Module Enablement | 3/3 | Complete    | 2026-09-19 |
 | 2. Dual Auth (accsdb + Telegram) | 3/3 | In Progress|  |
 | 3. Tg-notify Subscriptions | 3/3 | In Progress|  |
-| 4. Hardening + Secrets Guide | 2/3 | In Progress|  |
+| 4. Hardening + Secrets Guide | 3/3 | In Progress|  |

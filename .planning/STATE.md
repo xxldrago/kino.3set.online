@@ -2,17 +2,17 @@
 gsd_state_version: 1.0
 current_phase: 4
 current_phase_name: Hardening + Secrets Guide
-status: executing
-stopped_at: Completed 04-hardening-secrets-guide-02-PLAN.md
-last_updated: "2026-09-19T22:20:00.000Z"
+status: verifying
+stopped_at: Completed 04-hardening-secrets-guide-03-PLAN.md
+last_updated: "2026-09-19T22:04:07.365Z"
 last_activity: 2026-09-20
 last_activity_desc: Phase 4 execution started
-state_head: 3873c243e0937d08a6cc62c514c2f911ef7192a2
+state_head: 512319dd84c1aa6933aaefdf87bc245eec90f437
 progress:
   total_phases: 4
   completed_phases: 1
   total_plans: 12
-  completed_plans: 10
+  completed_plans: 12
   percent: 25
 ---
 
@@ -29,7 +29,7 @@ See: .planning/PROJECT.md (updated 2026-09-18)
 
 Phase: 4 (Hardening + Secrets Guide) — EXECUTING
 Plan: 3 of 3
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-09-20 — Phase 4 execution started
 
 Progress: [███░░░░░░░] 25%
@@ -69,6 +69,7 @@ Progress: [███░░░░░░░] 25%
 | Phase 03-tg-notify-subscriptions P03 | 20min | 2 tasks | 0 files |
 | Phase 04-hardening-secrets-guide P01 | 25min | 3 tasks | 1 files |
 | Phase 04-hardening-secrets-guide P02 | 20min | 2 tasks | 1 files |
+| Phase 04-hardening-secrets-guide P03 | 6min | 3 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -107,6 +108,8 @@ Recent decisions affecting current work:
 - [Phase 4]: [Phase 4-02]: passwd step quoted verbatim from docker-compose.yaml header with phase1.init.conf adaptation note (example.init.conf is upstream default without our modules)
 - [Phase 4]: [Phase 4-02]: v1 single-bot kino3set_bot on both bot_token fields with per-bot verification; mutations parity behavioral via round-trip + PARITY_OK, never pasted as real value
 - [Phase 4]: [Phase 4-02]: D-03 rotation maps all six Phase 2-3 literals; strict tracked-tree scans clean (Telegram-shape-without-PASTE_YOUR = 0, 32-hex = 0, no Cyrillic in config, lampac-docker untracked)
+- [Phase 4]: [Phase 4-03]: NOTF-01/02/03 stay Pending - link passed live but binding needs human tap; no checkbox flips on partial evidence
+- [Phase 4]: [Phase 4-03]: operator must /revoke pasted kino3set_bot token - disk clean (tracked, untracked, runtime prefix-absence green)
 
 ### Pending Todos
 
@@ -130,6 +133,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-09-19T21:48:14.532Z
-Stopped at: Completed 04-hardening-secrets-guide-02-PLAN.md
+Last session: 2026-09-19T22:04:07.299Z
+Stopped at: Completed 04-hardening-secrets-guide-03-PLAN.md
 Resume file: None
