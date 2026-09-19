@@ -89,7 +89,7 @@ Plans:
   3. Пользователь подписывается на сериал с выбором озвучки из карточки (`POST /api/tg/subscribe` сохраняет подписку)
   4. Пользователь получает сообщение о новой серии/озвучке с постером TMDB после `/check`
 
-**Plans**: 1/3 plans executed
+**Plans**: 2/3 plans executed
 
 Plans:
 **Wave 1**
@@ -98,7 +98,7 @@ Plans:
 
 **Wave 2** *(blocked on 03-01)*
 
-- [ ] 03-02-PLAN.md — Link/status/subscribe round-trip + no_uid gating (NOTF-01, NOTF-02)
+- [x] 03-02-PLAN.md — Link/status/subscribe round-trip + no_uid gating (NOTF-01, NOTF-02)
 
 **Wave 3** *(blocked on 03-02)*
 
@@ -132,5 +132,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Mount + Module Enablement | 3/3 | Complete    | 2026-09-19 |
 | 2. Dual Auth (accsdb + Telegram) | 3/3 | In Progress|  |
-| 3. Tg-notify Subscriptions | 1/3 | In Progress|  |
+| 3. Tg-notify Subscriptions | 2/3 | In Progress|  |
 | 4. Hardening + Secrets Guide | 0/TBD | Not started | - |

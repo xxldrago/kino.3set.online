@@ -3,16 +3,16 @@ gsd_state_version: 1.0
 current_phase: 3
 current_phase_name: Tg-notify Subscriptions
 status: executing
-stopped_at: Completed 03-01-PLAN.md
-last_updated: "2026-09-19T11:06:51.627Z"
+stopped_at: Completed 03-02-PLAN.md
+last_updated: "2026-09-19T11:11:21.789Z"
 last_activity: 2026-09-19
 last_activity_desc: Phase 3 execution resumed (wave continue)
-state_head: 25e5dbe6b129281dc165132151382bb3a004d172
+state_head: 8ad85119689a7d87b2dc803adf385c13db0554bb
 progress:
   total_phases: 4
   completed_phases: 1
   total_plans: 9
-  completed_plans: 7
+  completed_plans: 8
   percent: 25
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-09-18)
 ## Current Position
 
 Phase: 3 (Tg-notify Subscriptions) — EXECUTING
-Plan: 2 of 3
+Plan: 3 of 3
 Status: Ready to execute
 Last activity: 2026-09-19 — Phase 3 execution resumed (wave continue)
 
@@ -65,6 +65,7 @@ Progress: [███░░░░░░░] 25%
 | Phase 02-dual-auth-accsdb-telegram P02 | 25min | 2 tasks | 0 files |
 | Phase 02-dual-auth-accsdb-telegram P03 | 12min | 2 tasks | 0 files |
 | Phase 03-tg-notify-subscriptions P01 | 10min | 3 tasks | 11 files |
+| Phase 03-tg-notify-subscriptions P02 | 17min | 2 tasks | 0 files |
 
 ## Accumulated Context
 
@@ -91,6 +92,10 @@ Recent decisions affecting current work:
 - [Phase 2]: [Phase 2-03]: Shape-valid bot_token marker convention preserved; admin routes stay localhost-only until Phase 4 WAF
 - [Phase 3]: [Phase 3-01]: voices probe must carry owner-placeholder uid under accsdb ON (Accsdb middleware gates non-AllowAnonymous routes)
 - [Phase 3]: [Phase 3-01]: placeholder-token log signature (Telegram 401 + TMDB 401) is expected degraded-mode proof, not failure
+- [Phase 3]: [Phase 3-02]: link 500 root-caused to GetMe 401 on placeholder token (Bot non-null, IsRunning false) — live link shape documented from code for Phase 4
+- [Phase 3]: [Phase 3-02]: subscribe/unsubscribe gated on IsRunning (live Telegram handshake), not just chat binding — NOTF-02 needs real token; no fixture can bypass
+- [Phase 3]: [Phase 3-02]: uid-less /api/tg/* rejected at Accsdb middleware (accsdb:true envelope); action-level no_uid unreachable with accsdb ON
+- [Phase 3]: [Phase 3-02]: DefaultValueHandling.Ignore drops false bools — status/subscriptions omit linked/subscribed when false
 
 ### Pending Todos
 
@@ -113,6 +118,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-09-19T11:06:51.565Z
-Stopped at: Completed 03-01-PLAN.md
+Last session: 2026-09-19T11:11:21.729Z
+Stopped at: Completed 03-02-PLAN.md
 Resume file: None
