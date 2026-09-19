@@ -2,17 +2,17 @@
 gsd_state_version: 1.0
 current_phase: 3
 current_phase_name: Tg-notify Subscriptions
-status: executing
-stopped_at: Completed 03-02-PLAN.md
-last_updated: "2026-09-19T11:11:21.789Z"
+status: verifying
+stopped_at: Completed 03-03-PLAN.md
+last_updated: "2026-09-19T11:30:51.292Z"
 last_activity: 2026-09-19
 last_activity_desc: Phase 3 execution resumed (wave continue)
-state_head: 8ad85119689a7d87b2dc803adf385c13db0554bb
+state_head: 96a1f1d6b2a78f1603bf087c93d11ddcb4e1be03
 progress:
   total_phases: 4
   completed_phases: 1
   total_plans: 9
-  completed_plans: 8
+  completed_plans: 9
   percent: 25
 ---
 
@@ -29,7 +29,7 @@ See: .planning/PROJECT.md (updated 2026-09-18)
 
 Phase: 3 (Tg-notify Subscriptions) — EXECUTING
 Plan: 3 of 3
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-09-19 — Phase 3 execution resumed (wave continue)
 
 Progress: [███░░░░░░░] 25%
@@ -66,6 +66,7 @@ Progress: [███░░░░░░░] 25%
 | Phase 02-dual-auth-accsdb-telegram P03 | 12min | 2 tasks | 0 files |
 | Phase 03-tg-notify-subscriptions P01 | 10min | 3 tasks | 11 files |
 | Phase 03-tg-notify-subscriptions P02 | 17min | 2 tasks | 0 files |
+| Phase 03-tg-notify-subscriptions P03 | 20min | 2 tasks | 0 files |
 
 ## Accumulated Context
 
@@ -96,6 +97,9 @@ Recent decisions affecting current work:
 - [Phase 3]: [Phase 3-02]: subscribe/unsubscribe gated on IsRunning (live Telegram handshake), not just chat binding — NOTF-02 needs real token; no fixture can bypass
 - [Phase 3]: [Phase 3-02]: uid-less /api/tg/* rejected at Accsdb middleware (accsdb:true envelope); action-level no_uid unreachable with accsdb ON
 - [Phase 3]: [Phase 3-02]: DefaultValueHandling.Ignore drops false bools — status/subscriptions omit linked/subscribed when false
+- [Phase 3]: [Phase 3-03]: CheckAll timer arms only after live GetMe handshake — placeholder degraded proof is startup-attempt + 401-fail-closed, never a CheckAll cycle
+- [Phase 3]: [Phase 3-03]: Bare-literal overlay hits are upstream docs + functional guard literals (verbatim-copy rule); live config clean, no fix-forward
+- [Phase 3]: [Phase 3-03]: Exit gate closes on no-regression (5 green + link 500 red-as-documented, zero drift); NOTF-01/02/03 stay Pending for Phase 4 real token
 
 ### Pending Todos
 
@@ -118,6 +122,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-09-19T11:11:21.729Z
-Stopped at: Completed 03-02-PLAN.md
+Last session: 2026-09-19T11:30:51.229Z
+Stopped at: Completed 03-03-PLAN.md
 Resume file: None
