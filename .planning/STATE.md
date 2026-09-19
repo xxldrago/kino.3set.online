@@ -107,6 +107,7 @@ None yet.
 
 ### Blockers/Concerns
 
+- Phase 3: NOTF-01/02/03 deferred to Phase 4 real-token re-probe (operator decision 2026-09-19; link 500 + bot_not_running + unarmed timer all root-caused to placeholder GetMe 401; no code fix possible in Phase 3)
 - Токены обоих ботов — плейсхолдеры с shared username kino3set_bot; per-bot verification при заполнении реальными значениями
 - Phase 2 research flags: admission-policy (`auto_provision_*`, `owner_telegram_ids`) и точная схема `users.json` плейсхолдеров
 - Phase 3 research flag: точная схема секции `TelegramBot` (Trakt/KP sub-keys) — сверить с docs.lampac.dev/modules/tg-notify перед планом

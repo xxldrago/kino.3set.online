@@ -159,6 +159,16 @@ roadmap contract is WAF + admin auth + secrets guide + no-real-tokens — it
 check, so these gaps stay actionable and must be carried (a Phase 4 exit-gate
 re-probe is the natural closure vehicle).
 
+## Acknowledged Gaps
+
+Operator decision 2026-09-19: defer all three gaps to Phase 4 (option 1 — no
+`/gsd-plan-phase 3 --gaps` cycle, since gap-closure plans would fail on the
+identical 401 without a real token). Phase 4 exit gate MUST re-probe the three
+failed truths with the real token: link returns `{success:true, link:…}`,
+subscribe → subscriptions → unsubscribe round-trip persists, forced `/check`
+delivers a Telegram message with TMDB poster. NOTF-01/02/03 stay Pending until
+then; NOTF-04 is SATISFIED.
+
 ---
 
 _Verified: 2026-09-19T12:00:00Z_
