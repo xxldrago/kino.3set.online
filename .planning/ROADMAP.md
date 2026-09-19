@@ -117,7 +117,7 @@ Plans:
   3. Оператор по гайду SECRETS-GUIDE.md получает все значения: `bot_token`, `tmdb_api_key`, Trakt/KP ключи, `mutations_api_secret`
   4. Grep по токен-паттернам в репозитории пуст — только плейсхолдеры, реальные секреты не закоммичены
 
-**Plans**: 1/3 plans executed
+**Plans**: 2/3 plans executed
 
 Plans:
 **Wave 1**
@@ -126,7 +126,7 @@ Plans:
 
 **Wave 2** *(blocked on 04-01)*
 
-- [ ] 04-02-PLAN.md — SECRETS-GUIDE.md six secrets + rotation + placeholders-only proof (OPS-01, OPS-02)
+- [x] 04-02-PLAN.md — SECRETS-GUIDE.md six secrets + rotation + placeholders-only proof (OPS-01, OPS-02)
 
 **Wave 3** *(blocked on 04-02)*
 
@@ -146,4 +146,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Mount + Module Enablement | 3/3 | Complete    | 2026-09-19 |
 | 2. Dual Auth (accsdb + Telegram) | 3/3 | In Progress|  |
 | 3. Tg-notify Subscriptions | 3/3 | In Progress|  |
-| 4. Hardening + Secrets Guide | 1/3 | In Progress|  |
+| 4. Hardening + Secrets Guide | 2/3 | In Progress|  |

@@ -3,8 +3,8 @@ gsd_state_version: 1.0
 current_phase: 4
 current_phase_name: Hardening + Secrets Guide
 status: executing
-stopped_at: Completed 04-hardening-secrets-guide-01-PLAN.md
-last_updated: "2026-09-19T21:48:14.591Z"
+stopped_at: Completed 04-hardening-secrets-guide-02-PLAN.md
+last_updated: "2026-09-19T22:20:00.000Z"
 last_activity: 2026-09-20
 last_activity_desc: Phase 4 execution started
 state_head: 3873c243e0937d08a6cc62c514c2f911ef7192a2
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-09-18)
 ## Current Position
 
 Phase: 4 (Hardening + Secrets Guide) — EXECUTING
-Plan: 2 of 3
+Plan: 3 of 3
 Status: Ready to execute
 Last activity: 2026-09-20 — Phase 4 execution started
 
@@ -68,6 +68,7 @@ Progress: [███░░░░░░░] 25%
 | Phase 03-tg-notify-subscriptions P02 | 17min | 2 tasks | 0 files |
 | Phase 03-tg-notify-subscriptions P03 | 20min | 2 tasks | 0 files |
 | Phase 04-hardening-secrets-guide P01 | 25min | 3 tasks | 1 files |
+| Phase 04-hardening-secrets-guide P02 | 20min | 2 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -103,6 +104,9 @@ Recent decisions affecting current work:
 - [Phase 3]: [Phase 3-03]: Exit gate closes on no-regression (5 green + link 500 red-as-documented, zero drift); NOTF-01/02/03 stay Pending for Phase 4 real token
 - [Phase 4]: [Phase 4-01]: whiteIps workaround with ZERO Core/ code change (Core/ untracked, no test runner, no CIDR requirement)
 - [Phase 4]: [Phase 4-01]: localhost admin probes 302-to-login-gate recorded as honest negative control; API sub-route 404 masking confirmed; external-IP proof deferred to 04-03
+- [Phase 4]: [Phase 4-02]: passwd step quoted verbatim from docker-compose.yaml header with phase1.init.conf adaptation note (example.init.conf is upstream default without our modules)
+- [Phase 4]: [Phase 4-02]: v1 single-bot kino3set_bot on both bot_token fields with per-bot verification; mutations parity behavioral via round-trip + PARITY_OK, never pasted as real value
+- [Phase 4]: [Phase 4-02]: D-03 rotation maps all six Phase 2-3 literals; strict tracked-tree scans clean (Telegram-shape-without-PASTE_YOUR = 0, 32-hex = 0, no Cyrillic in config, lampac-docker untracked)
 
 ### Pending Todos
 
@@ -127,5 +131,5 @@ Items acknowledged and deferred at milestone close, most recent first:
 ## Session Continuity
 
 Last session: 2026-09-19T21:48:14.532Z
-Stopped at: Completed 04-hardening-secrets-guide-01-PLAN.md
+Stopped at: Completed 04-hardening-secrets-guide-02-PLAN.md
 Resume file: None
