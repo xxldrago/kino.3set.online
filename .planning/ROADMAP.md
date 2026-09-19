@@ -117,7 +117,20 @@ Plans:
   3. Оператор по гайду SECRETS-GUIDE.md получает все значения: `bot_token`, `tmdb_api_key`, Trakt/KP ключи, `mutations_api_secret`
   4. Grep по токен-паттернам в репозитории пуст — только плейсхолдеры, реальные секреты не закоммичены
 
-**Plans**: TBD
+**Plans**: 3 plans
+
+Plans:
+**Wave 1**
+
+- [ ] 04-01-PLAN.md — Tracer: WAF append + up + negative controls (admin 404s, accsdb intact, hygiene)
+
+**Wave 2** *(blocked on 04-01)*
+
+- [ ] 04-02-PLAN.md — SECRETS-GUIDE.md six secrets + rotation + placeholders-only proof (OPS-01, OPS-02)
+
+**Wave 3** *(blocked on 04-02)*
+
+- [ ] 04-03-PLAN.md — Exit gate: blocking token handoff + runtime-only deferred re-probes + revoke (autonomous: false)
 
 ## Decisions to Record During Execution
 
