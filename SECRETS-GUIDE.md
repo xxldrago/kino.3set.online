@@ -351,8 +351,26 @@ Localhost-пробы подтверждают только «правила за
 5. Burst 30 запросов на `/lite/` быстрее `limit_map` (10/1s) — хвост пачки **429**.
 6. Round-trip из раздела 5 с реальным секретом — 200 (секрет в команде shell, не в файле).
 
-Чек-лист VPS выносится в план 04-03 (exit-gate); здесь — процедура, чтобы оператор заранее знал,
-что localhost-зелень ≠ хостайл-доказательство.
+## Exit-gate 04-03 (2026-09-19): что доказано живым токеном, что осталось Pending
+
+Токен подставлялся ТОЛЬКО в gitignored `lampac-docker/config/init.conf` (оба `bot_token`),
+затем плейсхолдеры восстановлены, контейнер пересоздан через `down+up`, деградация
+подтверждена (GetMe 401 в логе, `/api/tg/link` снова 500, контейнер healthy). Auth и WAF
+не отключались ни на одной пробе. Токен из этой сессии отозвать через BotFather `/revoke`.
+
+| Истина | Итог | Живое доказательство / чего не хватило |
+|--------|------|----------------------------------------|
+| NOTF-01 deep-link `/start link_{uid}` | ✅ PASS | `GET /api/tg/link?uid=owner-placeholder` → 200 `{"success":true,"link":"https://t.me/kino3set_bot?start=link_owner-placeholder"}` (был 500 на placeholder). Localhost доказывает: handshake GetMe + построение ссылки. VPS-довесок не нужен для самой ссылки. |
+| NOTF-02 подписка (гейт `IsRunning`) | ✅ PASS (гейт открыт) | `POST /api/tg/subscribe` → 200 `{"msg":"not_linked"}` вместо `{"msg":"bot_not_running"}` — запись достижима, ждёт привязки чата (код: `SubscribeApi` требует `lampac_uid` из реального `/start link_{uid}`). |
+| NOTF-02 персистентность (subscribe → subscriptions → unsubscribe) | ⏳ Pending | Нужен один реальный тап: откройте ссылку из NOTF-01 в Telegram, нажмите Start, затем повторите subscribe → subscriptions → unsubscribe. Без тапа привязать некому — API-обхода нет by design. |
+| NOTF-03 арming таймера | ✅ PASS | Первый цикл `CheckAll started … done, notified=0` в логе через ~2 мин после handshake — таймер взводится только после живого GetMe (код: `ModInit.cs`). Localhost доказывает взвод; `notified=0` ожидаемо (нет привязанных). |
+| NOTF-03 доставка с постером TMDB | ⏳ Pending | Нужны: привязанный чат (тап выше) + реальный `tmdb_api_key` в `TelegramBot` (в этой сессии ключа не было — постер-нога честно Pending). Форсится командой `/check` боту. |
+| Phase 2 overlay over-long @username | ⏳ Pending | Нужен ручной бинд аккаунтом с over-long @username через `/start link_{uid}` и визуальная проверка диалога (UAT 02). Шаги: привязать → открыть Auth Gate → оценить вёрстку. |
+| SEC-01/SEC-02 с живыми секретами | ✅ PASS | Re-run 04-01 контролей на живом контейнере: `/adminpanel` → 302 на login-gate, `/adminpanel/api/settings` → 404, `/database-editor` → 302, чужой uid → `{"accsdb":true,…}`. Localhost = negative controls; внешнее 403/429/404 — всё ещё VPS-шаги 1–5 ниже. |
+
+Что localhost доказывает, а что нет (честная граница): привязка состояния, персистентность,
+взвод таймера и закрытость админок — да; hostile-enforcement с чужого IP (WAF 403/429,
+маскинг 404 на проводе) — нет, это шаги 1–5 ниже с внешней машины.
 
 ---
 
