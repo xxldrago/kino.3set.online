@@ -3,11 +3,11 @@ gsd_state_version: 1.0
 current_phase: 4
 current_phase_name: Hardening + Secrets Guide
 status: verifying
-stopped_at: VPS deploy live on 31.76.88.118 (17 modules, smoke green, bot-conflict deferred)
-last_updated: "2026-09-19T22:43:23.306Z"
+stopped_at: "Migrated to 64.188.97.106: HTTPS live, smoke green, old server cleaned"
+last_updated: "2026-09-21T02:07:36.788Z"
 last_activity: 2026-09-20
 last_activity_desc: Phase 4 execution started
-state_head: ba091ac4b8d6f3177543ece0c7ed176c02e4cded
+state_head: b0e303a80a0d62d739149b64330de8b3c0703017
 progress:
   total_phases: 4
   completed_phases: 2
@@ -133,6 +133,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-09-19T22:43:23.176Z
-Stopped at: VPS deploy live on 31.76.88.118 (17 modules, smoke green, bot-conflict deferred)
+Last session: 2026-09-21T02:07:36.668Z
+Stopped at: Migrated to 64.188.97.106: HTTPS live, smoke green, old server cleaned
 Resume file: SECRETS-GUIDE.md
