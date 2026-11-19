@@ -313,7 +313,7 @@ public class CardController : BaseController
             string type = jo.ContainsKey("original_title") ? "movie" : "tv";
             string originalTitle = jo.Value<string>(type == "movie" ? "original_title" : "original_name");
 
-            if (!string.IsNullOrEmpty(originalTitle) && int.TryParse(year.Split("-")[0], out int _year) && _year > 0)
+            if (!string.IsNullOrEmpty(originalTitle) && !string.IsNullOrWhiteSpace(year) && int.TryParse(year.Split("-")[0], out int _year) && _year > 0)
             {
                 var searchMovie = await Http.Get<JObject>($"http://{CoreInit.conf.listen.localhost}:{CoreInit.conf.listen.port}/tmdb/api/3/search/{type}?query={HttpUtility.UrlEncode(originalTitle)}&api_key={CoreInit.conf.cub.api_key}", timeoutSeconds: 5, headers: header);
                 if (searchMovie != null && searchMovie.ContainsKey("results"))

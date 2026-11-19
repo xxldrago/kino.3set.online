@@ -272,6 +272,58 @@
     });
   } catch (e) {}
 
+  // 12) Settings -> "Приложение": download link for the branded Android build.
+  // The APK is served by Lampac itself (/lampac.apk, prebuilt fallback), so the
+  // link works from any domain the app was opened with.
+  function openApk() {
+    try {
+      var url = location.protocol + "//" + location.host + "/lampac.apk";
+      var nativeOpened = false;
+      try {
+        // Native shell (Android app / TV box): hand the link to the system browser
+        if (Lampa.Platform && Lampa.Platform.is("android") && Lampa.Android && typeof Lampa.Android.openBrowser === "function") {
+          Lampa.Android.openBrowser(url);
+          nativeOpened = true;
+        }
+      } catch (e) {}
+      if (nativeOpened) return;
+      if (typeof window.open === "function") {
+        window.open(url, "_blank");
+        return;
+      }
+      location.href = url;
+    } catch (e) {}
+  }
+
+  function registerApkSetting() {
+    try {
+      if (!window.Lampa || !Lampa.SettingsApi) return;
+      if (window.__threeset_apk_registered) return;
+      window.__threeset_apk_registered = true;
+
+      var component = "threeset_android";
+
+      if (typeof Lampa.SettingsApi.addComponent === "function") {
+        Lampa.SettingsApi.addComponent({
+          component: component,
+          name: "Приложение",
+          after: "interface",
+          icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.85-3.2a.38.38 0 0 0-.66-.38l-1.87 3.24A11.4 11.4 0 0 0 12 8.1c-1.75 0-3.39.4-4.88 1.05L5.25 5.9a.38.38 0 0 0-.66.38l1.85 3.2A9.6 9.6 0 0 0 2.2 17h19.6a9.6 9.6 0 0 0-4.2-7.52M7.05 14.3a1.06 1.06 0 1 1 0-2.12 1.06 1.06 0 0 1 0 2.12m9.9 0a1.06 1.06 0 1 1 0-2.12 1.06 1.06 0 0 1 0 2.12"/></svg>'
+        });
+      }
+
+      Lampa.SettingsApi.addParam({
+        component: component,
+        param: { name: "threeset_apk", type: "button" },
+        field: {
+          name: "Скачать приложение для Android",
+          description: "APK для телефона и ТВ-приставки"
+        },
+        onChange: openApk
+      });
+    } catch (e) {}
+  }
+
   // 9+10) Hide settings sections and params via CSS. Values stay intact,
   // tmdb proxy keeps working, it is only hidden from the settings screen.
   // 2) Profile button in the header is hidden.
@@ -411,6 +463,12 @@
   try {
     injectCss();
     applyAll();
+    if (window.appready) registerApkSetting();
+    else {
+      Lampa.Listener.follow("app", function (e) {
+        if (e && e.type === "ready") registerApkSetting();
+      });
+    }
     if (window.MutationObserver && document.body) {
       var obs = new MutationObserver(function () {
         scheduleApply();
