@@ -143,4 +143,4 @@ Resume file: SECRETS-GUIDE.md
 |----------|-------------|------|--------|
 | 261029-gtx | Upgrade kino.3set.online to Lampac 1.87.2 (preserve init.conf/mods/APIs) | 2026-10-29 | complete ✓ |
 | 261110-gdr | Upgrade kino.3set.online to Lampac 1.87.10 and deploy to server | 2026-11-10 | complete ✓ |
-
+| 261119-gnc | Fix Gencit NRE (500 on imdb_id-only), sync plugin.js/OnlineApi.cs to 1.90.1, restore APK | 2026-11-19 | complete ✓ |
