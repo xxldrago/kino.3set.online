@@ -136,3 +136,11 @@ Items acknowledged and deferred at milestone close, most recent first:
 Last session: 2026-09-21T02:07:36.668Z
 Stopped at: Migrated to 64.188.97.106: HTTPS live, smoke green, old server cleaned
 Resume file: SECRETS-GUIDE.md
+
+## Quick Tasks Completed
+
+| Quick ID | Description | Date | Status |
+|----------|-------------|------|--------|
+| 261029-gtx | Upgrade kino.3set.online to Lampac 1.87.2 (preserve init.conf/mods/APIs) | 2026-10-29 | complete ✓ |
+| 261110-gdr | Upgrade kino.3set.online to Lampac 1.87.10 and deploy to server | 2026-11-10 | complete ✓ |
+
