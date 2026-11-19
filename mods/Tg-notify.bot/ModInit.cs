@@ -137,7 +137,18 @@ namespace TelegramBot
                 try
                 {
                     var cts = new CancellationTokenSource();
-                    Bot = new TelegramBotClient(Config.bot_token, cancellationToken: cts.Token);
+                    var token = Config.bot_token;
+                    var apiBase = (Config.telegram_api_base ?? string.Empty).Trim().TrimEnd('/');
+                    if (string.IsNullOrEmpty(apiBase))
+                    {
+                        Bot = new TelegramBotClient(token, cancellationToken: cts.Token);
+                    }
+                    else
+                    {
+                        var options = new TelegramBotClientOptions(token, apiBase, useTestEnvironment: false);
+                        Bot = new TelegramBotClient(options, new HttpClient(), cts.Token);
+                        Console.WriteLine("[TelegramBot] custom Telegram API base: " + apiBase);
+                    }
                     var me = await Bot.GetMe();
                     IsRunning = true;
                     Console.WriteLine($"\n\t[TelegramBot] @{me.Username} запущен!\n");
@@ -577,10 +588,10 @@ namespace TelegramBot
         static async Task<List<EpisodeInfo>> CheckViaTmdb(Subscription sub)
         {
             var result = new List<EpisodeInfo>();
-            var show = JObject.Parse(await http.GetStringAsync($"https://api.themoviedb.org/3/tv/{sub.tmdb_id}?api_key={Config.tmdb_api_key}&language={Config.tmdb_lang}"));
+            var show = JObject.Parse(await http.GetStringAsync($"{Config.tmdb_api_base}/3/tv/{sub.tmdb_id}?api_key={Config.tmdb_api_key}&language={Config.tmdb_lang}"));
             var lastSeason = show.Value<int>("number_of_seasons");
             var showName = show.Value<string>("name") ?? sub.title;
-            var season = JObject.Parse(await http.GetStringAsync($"https://api.themoviedb.org/3/tv/{sub.tmdb_id}/season/{lastSeason}?api_key={Config.tmdb_api_key}&language={Config.tmdb_lang}"));
+            var season = JObject.Parse(await http.GetStringAsync($"{Config.tmdb_api_base}/3/tv/{sub.tmdb_id}/season/{lastSeason}?api_key={Config.tmdb_api_key}&language={Config.tmdb_lang}"));
             var episodes = season["episodes"] as JArray;
             if (episodes == null) return result;
 
@@ -599,7 +610,7 @@ namespace TelegramBot
                     episode = eNum,
                     title = ep.Value<string>("name") ?? "",
                     air_date = airDate,
-                    image_url = !string.IsNullOrEmpty(still) ? $"https://image.tmdb.org/t/p/w500{still}" : null
+                    image_url = !string.IsNullOrEmpty(still) ? $"{Config.tmdb_img_base}/t/p/w500{still}" : null
                 });
             }
             return result;
@@ -609,9 +620,9 @@ namespace TelegramBot
         {
             try
             {
-                var data = JObject.Parse(await http.GetStringAsync($"https://api.themoviedb.org/3/tv/{tmdbId}/season/{season}/episode/{episode}?api_key={Config.tmdb_api_key}"));
+                var data = JObject.Parse(await http.GetStringAsync($"{Config.tmdb_api_base}/3/tv/{tmdbId}/season/{season}/episode/{episode}?api_key={Config.tmdb_api_key}"));
                 var still = data.Value<string>("still_path");
-                return !string.IsNullOrEmpty(still) ? $"https://image.tmdb.org/t/p/w500{still}" : null;
+                return !string.IsNullOrEmpty(still) ? $"{Config.tmdb_img_base}/t/p/w500{still}" : null;
             }
             catch { return null; }
         }
@@ -622,11 +633,11 @@ namespace TelegramBot
             try
             {
                 var data = JObject.Parse(await http.GetStringAsync(
-                    $"https://api.themoviedb.org/3/tv/{tmdbId}/season/{season}/episode/{episode}?api_key={Config.tmdb_api_key}&language={Config.tmdb_lang}"));
+                    $"{Config.tmdb_api_base}/3/tv/{tmdbId}/season/{season}/episode/{episode}?api_key={Config.tmdb_api_key}&language={Config.tmdb_lang}"));
                 var still = data.Value<string>("still_path");
                 var title = data.Value<string>("name") ?? "";
                 var overview = data.Value<string>("overview") ?? "";
-                var imageUrl = !string.IsNullOrEmpty(still) ? $"https://image.tmdb.org/t/p/w500{still}" : null;
+                var imageUrl = !string.IsNullOrEmpty(still) ? $"{Config.tmdb_img_base}/t/p/w500{still}" : null;
 
                 // Если описание пустое на русском, попробуем английский
                 if (string.IsNullOrEmpty(overview))
@@ -634,7 +645,7 @@ namespace TelegramBot
                     try
                     {
                         var dataEn = JObject.Parse(await http.GetStringAsync(
-                            $"https://api.themoviedb.org/3/tv/{tmdbId}/season/{season}/episode/{episode}?api_key={Config.tmdb_api_key}&language=en-US"));
+                            $"{Config.tmdb_api_base}/3/tv/{tmdbId}/season/{season}/episode/{episode}?api_key={Config.tmdb_api_key}&language=en-US"));
                         overview = dataEn.Value<string>("overview") ?? "";
                         if (string.IsNullOrEmpty(title)) title = dataEn.Value<string>("name") ?? "";
                     }
@@ -1029,7 +1040,7 @@ namespace TelegramBot
                 try
                 {
                     var show = JObject.Parse(await http.GetStringAsync(
-                        $"https://api.themoviedb.org/3/tv/{sub.tmdb_id}?api_key={Config.tmdb_api_key}&language={Config.tmdb_lang}"));
+                        $"{Config.tmdb_api_base}/3/tv/{sub.tmdb_id}?api_key={Config.tmdb_api_key}&language={Config.tmdb_lang}"));
                     originalTitle = show.Value<string>("original_name");
                     var firstAir = show.Value<string>("first_air_date") ?? "";
                     if (firstAir.Length >= 4) int.TryParse(firstAir.Substring(0, 4), out year);
@@ -1463,7 +1474,7 @@ namespace TelegramBot
                 try
                 {
                     var show = JObject.Parse(await http.GetStringAsync(
-                        $"https://api.themoviedb.org/3/tv/{tmdbId}?api_key={Config.tmdb_api_key}&language={Config.tmdb_lang}"));
+                        $"{Config.tmdb_api_base}/3/tv/{tmdbId}?api_key={Config.tmdb_api_key}&language={Config.tmdb_lang}"));
 
                     var tmdbName = show.Value<string>("name") ?? "";
                     var tmdbOriginal = show.Value<string>("original_name") ?? "";
@@ -1702,7 +1713,7 @@ namespace TelegramBot
             {
                 Console.WriteLine($"[TelegramBot] GetCurrentSeason TMDB fallback for {tmdbId}");
                 var show = JObject.Parse(await http.GetStringAsync(
-                    $"https://api.themoviedb.org/3/tv/{tmdbId}?api_key={Config.tmdb_api_key}&language={Config.tmdb_lang}"));
+                    $"{Config.tmdb_api_base}/3/tv/{tmdbId}?api_key={Config.tmdb_api_key}&language={Config.tmdb_lang}"));
 
                 var tmdbSeasons = show["seasons"] as JArray;
                 if (tmdbSeasons != null)

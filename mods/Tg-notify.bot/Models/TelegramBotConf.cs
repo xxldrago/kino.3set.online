@@ -8,7 +8,16 @@ namespace TelegramBot.Models
 
         public string bot_token { get; set; } = "YOUR_BOT_TOKEN";
 
+        public string telegram_api_base { get; set; } = "";
+
         public string tmdb_api_key { get; set; } = "";
+
+        // Базовый URL TMDB API вместо https://api.themoviedb.org
+        // (например https://worker.dev/tmdb) — нужно, когда хост блокирует TMDB
+        public string tmdb_api_base { get; set; } = "https://api.themoviedb.org";
+
+        // Базовый URL CDN постеров вместо https://image.tmdb.org
+        public string tmdb_img_base { get; set; } = "https://image.tmdb.org";
 
         public string trakt_client_id { get; set; } = "";
 

@@ -6,6 +6,11 @@ namespace TelegramAuthBot.Models
 
         public string bot_token { get; set; } = "";
 
+        public string telegram_api_base { get; set; } = "";
+
+        // false: no telegram gate, the stock password/CUB prompt is used.
+        public bool telegram_gate { get; set; } = true;
+
         public string lampac_base_url { get; set; } = "http://127.0.0.1:9118";
 
         public int request_timeout_sec { get; set; } = 10;

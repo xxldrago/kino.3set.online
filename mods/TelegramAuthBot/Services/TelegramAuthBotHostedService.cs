@@ -40,7 +40,27 @@ namespace TelegramAuthBot.Services
             }
 
             using var api = new LampacTelegramAuthHttpClient(conf);
-            var bot = new TelegramBotClient(conf.bot_token.Trim());
+            if (!conf.telegram_gate)
+            {
+                var off = "TelegramAuthBot: вход через Telegram отключён (telegram_gate=false); используется штатный экран пароля.";
+                Console.WriteLine(off);
+                TelegramAuthBotSerilog.Log.Information("{Message}", off);
+                return;
+            }
+
+            var token = conf.bot_token.Trim();
+            var apiBase = (conf.telegram_api_base ?? string.Empty).Trim().TrimEnd('/');
+            TelegramBotClient bot;
+            if (string.IsNullOrEmpty(apiBase))
+            {
+                bot = new TelegramBotClient(token);
+            }
+            else
+            {
+                var options = new TelegramBotClientOptions(token, apiBase, useTestEnvironment: false);
+                bot = new TelegramBotClient(options, new System.Net.Http.HttpClient(), stoppingToken);
+                Console.WriteLine("TelegramAuthBot: custom Telegram API base: " + apiBase);
+            }
             var displayName = conf.service_display_name ?? "Lampac NextGen Bot";
 
             try
