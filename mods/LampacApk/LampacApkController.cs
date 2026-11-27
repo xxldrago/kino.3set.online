@@ -64,6 +64,7 @@ public class LampacApkController : BaseController
     [HttpGet]
     [AllowAnonymous]
     [Route("/lampac.apk")]
+    [Route("/lampac-3set.apk")]
     [Route("/android.apk")]
     public async System.Threading.Tasks.Task<ActionResult> LampacApk(string overwritehost)
     {

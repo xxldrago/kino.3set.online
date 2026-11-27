@@ -14,7 +14,7 @@ public class ModInit : IModuleLoaded
         ModulePath = baseconf.path;
 
         CoreInit.conf.WAF.limit_map.Insert(0, new WafLimitRootMap(
-            "^/(lampac|android)\\.apk",
+            "^/(lampac|lampac-3set|android)\\.apk",
             new WafLimitMap { limit = 1, second = 5 }
         ));
     }
